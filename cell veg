@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PopStar - Célula Procariótica</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff00cc, #3333ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .game {
+      width: 100%;
+      max-width: 700px;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(8px);
+      border-radius: 25px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    p {
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+
+    .question {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      min-height: 80px;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 15px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      background: rgba(255,255,255,0.18);
+      color: white;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.03);
+      background: rgba(255,255,255,0.28);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .final {
+      font-size: 1.4rem;
+      margin-top: 20px;
+    }
+
+    .popstar {
+      font-size: 4rem;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="game">
+
+    <div id="inicio">
+      <div class="popstar">⭐🦠⭐</div>
+      <h1>POPSTAR PROCARIONTE</h1>
+      <p>Teste seus conhecimentos sobre célula procariótica!</p>
+      <button onclick="iniciarGame()">COMEÇAR</button>
+    </div>
+
+    <div id="quiz" class="hidden">
+      <div id="pergunta" class="question"></div>
+      <div id="respostas"></div>
+    </div>
+
+    <div id="fim" class="hidden">
+      <div class="popstar">🏆</div>
+      <h1>Fim do Game!</h1>
+      <div id="resultado" class="final"></div>
+
+      <div style="
+        margin-top:20px;
+        padding:15px;
+        background:#ffe600;
+        color:#222;
+        border-radius:15px;
+        font-weight:bold;
+      ">
+        📸 TIRE FOTO E ENVIE NO CLASS!
+      </div>
+
+      <button onclick="reiniciar()">JOGAR NOVAMENTE</button>
+    </div>
+
+  </div>
+
+  <script>
+    const perguntas = [
+      {
+        pergunta: 'O que é uma célula procariótica?',
+        respostas: [
+          { texto: 'Célula sem núcleo definido', correta: true },
+          { texto: 'Célula com vários núcleos', correta: false },
+          { texto: 'Célula animal gigante', correta: false },
+          { texto: 'Célula invisível', correta: false }
+        ]
+      },
+      {
+        pergunta: 'Qual ser vivo possui célula procariótica?',
+        respostas: [
+          { texto: 'Bactéria', correta: true },
+          { texto: 'Cachorro', correta: false },
+          { texto: 'Árvore', correta: false },
+          { texto: 'Peixe', correta: false }
+        ]
+      },
+      {
+        pergunta: 'A célula procariótica possui núcleo?',
+        respostas: [
+          { texto: 'Não', correta: true },
+          { texto: 'Sim', correta: false },
+          { texto: 'Às vezes', correta: false },
+          { texto: 'Somente à noite', correta: false }
+        ]
+      },
+      {
+        pergunta: 'Onde fica o DNA da célula procariótica?',
+        respostas: [
+          { texto: 'No citoplasma', correta: true },
+          { texto: 'No núcleo', correta: false },
+          { texto: 'Na parede celular', correta: false },
+          { texto: 'No cloroplasto', correta: false }
+        ]
+      },
+      {
+        pergunta: 'As bactérias são exemplos de:',
+        respostas: [
+          { texto: 'Procariontes', correta: true },
+          { texto: 'Plantas', correta: false },
+          { texto: 'Animais', correta: false },
+          { texto: 'Fungos gigantes', correta: false }
+        ]
+      }
+    ];
+
+    let atual = 0;
+    let pontos = 0;
+
+    const inicio = document.getElementById('inicio');
+    const quiz = document.getElementById('quiz');
+    const fim = document.getElementById('fim');
+    const pergunta = document.getElementById('pergunta');
+    const respostas = document.getElementById('respostas');
+    const resultado = document.getElementById('resultado');
+
+    function iniciarGame() {
+      inicio.classList.add('hidden');
+      quiz.classList.remove('hidden');
+      mostrarPergunta();
+    }
+
+    function mostrarPergunta() {
+      respostas.innerHTML = '';
+
+      const q = perguntas[atual];
+      pergunta.innerText = q.pergunta;
+
+      const embaralhadas = [...q.respostas].sort(() => Math.random() - 0.5);
+
+      embaralhadas.forEach(resp => {
+        const btn = document.createElement('button');
+        btn.innerText = resp.texto;
+
+        btn.onclick = () => {
+          if(resp.correta) {
+            pontos++;
+          }
+
+          atual++;
+
+          if(atual < perguntas.length) {
+            mostrarPergunta();
+          } else {
+            finalizar();
+          }
+        }
+
+        respostas.appendChild(btn);
+      });
+    }
+
+    function finalizar() {
+      quiz.classList.add('hidden');
+      fim.classList.remove('hidden');
+
+      resultado.innerHTML = `Você acertou <strong>${pontos}</strong> de <strong>${perguntas.length}</strong> perguntas!`;
+    }
+
+    function reiniciar() {
+      atual = 0;
+      pontos = 0;
+
+      fim.classList.add('hidden');
+      inicio.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
